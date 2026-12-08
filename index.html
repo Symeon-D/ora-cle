@@ -155,7 +155,7 @@
   <hr>
 
   <div id="wang-cluster-section">
-    <div class="section-label">GO Semantic Clustering</div>
+    <div class="section-label">Term Clustering</div>
     <div class="ctrl-group">
 
       <!-- Method selector -->
@@ -171,14 +171,20 @@
 
 · Rel — like Lin, but broad ancestors that cover many genes contribute less.
 
-· Jiang — based on how different two terms are; tends to produce more clusters.">i</span>
+· Jiang — based on how different two terms are; tends to produce more clusters.
+
+· Gene overlap — Jaccard index of the genes two terms share. Works for terms without a GO ID (KEGG, Reactome, MSigDB…), needs a gene list per term.
+
+· Auto — GO terms by Wang, the rest by gene overlap.">i</span>
         </label>
         <select id="clusterMethod" data-on-change="method-change">
-          <option value="Wang">Wang (default)</option>
+          <option value="Wang">Wang</option>
           <option value="Resnik">Resnik</option>
           <option value="Lin">Lin</option>
           <option value="Rel">Rel</option>
           <option value="Jiang">Jiang &amp; Conrath</option>
+          <option value="Overlap">Gene overlap (Jaccard)</option>
+          <option value="Auto" selected>Auto (default: GO → Wang, other → overlap)</option>
         </select>
         <div id="icNote" class="ic-note"></div>
         <div id="methodDesc" style="font-size:.59rem;color:#666;font-family:'JetBrains Mono',monospace;line-height:1.45;padding:3px 0 1px 0;"></div>

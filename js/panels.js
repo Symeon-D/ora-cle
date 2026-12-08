@@ -58,7 +58,7 @@ export function setActivePanelId(id) {
       v('topN').max = grpTerms; v('topNNum').max = grpTerms;
       renderAll();
     };
-    const fmtLabels = { gprofiler:'gProfiler', genecodis:'GeneCodis' };
+    const fmtLabels = { gprofiler:'gProfiler', genecodis:'GeneCodis', clusterprofiler:'clusterProfiler', panther:'PANTHER', string:'STRING', enrichr:'Enrichr', webgestalt:'WebGestalt', reactome:'Reactome' };
     const fmtBadge = p.fmt ? ` <span style="font-size:.55rem;color:#7c83fd;background:#7c83fd18;border:1px solid #7c83fd44;border-radius:4px;padding:1px 5px;margin-left:4px;">${fmtLabels[p.fmt]||p.fmt}</span>` : '';
     v('fileLabel').innerHTML = p.title;
     const us = v('upload-status');

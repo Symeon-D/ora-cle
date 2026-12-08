@@ -28,7 +28,14 @@ export function loadFileIntoPanel(panel, file) {
       if (!panel.rawData.length) { state.panels = state.panels.filter(p=>p.id!==panel.id); renderAll(); }
       return;
     }
+    installParsed(panel, parsed, file.name.replace(/[.][^.]+$/, ''));
+  };
+  reader.readAsText(file);
+}
 
+// Put a parsed file into `panel` (one panel per source for multi-source g:Profiler files).
+// Shared by the file loader and the URL-hash loader.
+export function installParsed(panel, parsed, title) {
     // gProfiler: if multiple sources present, create one subplot per source
     if (parsed.fmt === 'gprofiler') {
       const sources = [...new Set(parsed.data.map(d => d.group_name))];
@@ -65,14 +72,12 @@ export function loadFileIntoPanel(panel, file) {
     // Single-source / other formats — load into the provided panel as before
     panel.rawData = parsed.data;
     panel.fmt     = parsed.fmt;
-    panel.title   = file.name.replace(/\.[^.]+$/,'');
+    panel.title   = title;
     panel.hiddenTerms = new Set();
     panel.filters = defaultFilters(panel.rawData);
     if (parsed.hasCluster) applyRrvgoClusters(panel);
     v('main-drop-overlay').classList.add('hidden');
     setActivePanelId(panel.id);
-  };
-  reader.readAsText(file);
 }
 
 export function sidebarUploadClick() {

@@ -1,8 +1,8 @@
 // io/hash.js: Load data from the URL hash (#data=<base64 csv> or #gist=<id>).
 import { parseFileText } from './parse.js';
-import { addPanel, setActivePanelId } from '../panels.js';
+import { addPanel } from '../panels.js';
+import { installParsed } from './upload.js';
 import { renderAll } from '../plot/render.js';
-import { defaultFilters } from '../state.js';
 
 // Was the body of the DOMContentLoaded handler.
 export async function loadFromHash() {
@@ -21,12 +21,8 @@ export async function loadFromHash() {
     const parsed = parseFileText(csvText);
     if (parsed.data.length > 0) {
       const panel = addPanel(null);
-      panel.rawData = parsed.data; panel.fmt = parsed.fmt;
-      panel.title = "R App Export";
-      panel.filters = defaultFilters(panel.rawData);
-      const overlay = document.getElementById('main-drop-overlay');
-      if (overlay) overlay.classList.add('hidden');
-      setActivePanelId(panel.id); renderAll();
+      installParsed(panel, parsed, "R App Export");
+      renderAll();
     }
   } catch (err) { console.error("Failed to load data from URL hash", err); }
 }

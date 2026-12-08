@@ -29,6 +29,7 @@ export async function initOrganismSelector() {
   const first = ids.includes(saved) ? saved : (ids.includes(DEFAULT_ORGANISM) ? DEFAULT_ORGANISM : ids[0]);
   sel.value = first;
   applyOrganism(first);
+  updateMethodDescription();   // show the description / button label of the default method
 }
 
 // Called by the delegated "organism-change" action.

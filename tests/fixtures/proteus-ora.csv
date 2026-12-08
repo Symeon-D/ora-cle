@@ -1,0 +1,8 @@
+term_id,term_name,p_value,-log10(padj),term_size,query_size,intersection_size,effective_domain_size,Fold_Enrichment,log2(Fold_Enrichment),group_name,padj,intersection
+GO:0007411,axon guidance,1e-6,4.5,188,85,10,9000,5.0,2.32,up,3e-5,"A,B,C,D"
+GO:0097485,neuron projection guidance,2e-6,4.4,190,85,10,9000,5.0,2.3,up,4e-5,"A,B,C,E"
+GO:0006955,immune response,1e-3,2.1,900,85,12,9000,1.5,0.58,up,8e-3,"F,G"
+mmu00010,Glycolysis / Gluconeogenesis,1e-4,3.2,70,85,8,9000,4,2,up,6e-4,"P1,P2,P3,P4"
+mmu00020,Citrate cycle (TCA cycle),2e-4,3.0,30,85,6,9000,4,2,up,1e-3,"P1,P2,P3,P5"
+mmu04210,Apoptosis,1e-3,2.0,100,85,6,9000,2,1,up,9e-3,"Q1,Q2"
+mmu99999,Gene-less pathway,1e-3,2.0,100,85,NA,9000,NA,NA,up,9e-3,
