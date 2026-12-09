@@ -36,9 +36,3 @@ All methods use complete-linkage clustering cut at a distance threshold (`1 - si
 | Auto | either | GO terms by Wang, remaining terms with genes by overlap |
 
 Terms a method cannot place go to "Ungrouped". Manual clustering works on any input.
-
-## Tests
-```
-npm test
-```
-Uses the built-in Node test runner. Fixtures in `tests/fixtures/` are hand-built from the Pro-teus writer code, not captured from a real run.
